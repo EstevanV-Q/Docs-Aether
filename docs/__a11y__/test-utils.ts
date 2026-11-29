@@ -21,36 +21,17 @@ const config: Config = {
 	i18n: {
 		// A list of slugs to exclude from the sitemap for the default locale.
 		// By default, all slugs for the default locale are included.
-		exclude: [
-			'components/using-components',
-			'getting-started',
-			'guides/customization',
-			'guides/i18n',
-			'guides/overriding-components',
-			'guides/pages',
-			'guides/project-structure',
-			'guides/route-data',
-			'guides/site-search',
-			'manual-setup',
-			'reference/frontmatter',
-			'reference/overrides',
-			'reference/plugins',
-			'reference/route-data',
-		],
+		exclude: [],
 		// Locale-specific included slugs (non-default locale slugs are excluded by default).
-		locales: {
-			// N.B. If adding more locales here, also update the changed files filters in
-			// `.github/workflows/ci.yml` to ensure tests run when files for those locales change.
-			fa: ['guides/project-structure', 'reference/overrides'],
-			ja: ['guides/route-data', 'reference/frontmatter'],
-		},
+		// An empty object includes every page of every locale.
+		locales: {},
 	},
 	// A list of violation to ignore.
 	ignore: [{ id: 'landmark-unique', nodeMatcher: landmarkUniqueNodeMatcher }],
 	sitemap: {
 		url: 'http://localhost:4321/sitemap-index.xml',
 		replace: {
-			query: 'https://starlight.astro.build',
+			query: 'https://docs.aetherpanel.es',
 			value: 'http://localhost:4321',
 		},
 	},
@@ -83,10 +64,9 @@ export async function getDocsSiteUrls() {
 			// Get locale-specific config
 			const locale = slug.split('/')[1]!;
 			const localeConfig = config.i18n.locales[locale];
-			// Skip non-configured locales
-			if (!localeConfig) continue;
 			// Skip locale-specific non-included slugs
-			if (!localeConfig.some((includedSlug) => slug.endsWith(`/${includedSlug}/`))) continue;
+			if (localeConfig && !localeConfig.some((includedSlug) => slug.endsWith(`/${includedSlug}/`)))
+				continue;
 		}
 
 		urls.push(url);

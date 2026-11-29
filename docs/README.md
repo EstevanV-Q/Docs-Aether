@@ -1,25 +1,33 @@
-# Starlight Docs
+# Aether Panel Docs
 
-[![Built with Starlight](https://astro.badg.es/v2/built-with-starlight/tiny.svg)](https://starlight.astro.build)
+Documentation website for Aether Panel, built with Starlight.
 
-This directory contains the Starlight documentation website (built with Starlight!)
+The English pages live at the root of `src/content/docs/` and the Spanish pages in
+`src/content/docs/es/`. Both trees are generated from the `Aether-docs/` directory at the
+repository root.
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/starlight/tree/main/docs)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/starlight/tree/main/docs)
+## Commands
 
-## 🧞 Commands
+All commands are run from this directory:
 
-All commands are run from the root of the project, from a terminal:
+| Command              | Action                                          |
+| :------------------- | :---------------------------------------------- |
+| `pnpm install`       | Installs dependencies                           |
+| `pnpm run dev`       | Starts the local dev server at `localhost:4321` |
+| `pnpm run build`     | Builds the production site to `./dist/`         |
+| `pnpm run preview`   | Previews the build locally                      |
+| `pnpm run sync-docs` | Regenerates the content from `Aether-docs/`     |
+| `pnpm run linkcheck` | Builds and validates internal links             |
+| `pnpm run astro ...` | Runs Astro CLI commands like `astro check`      |
 
-| Command                 | Action                                           |
-| :---------------------- | :----------------------------------------------- |
-| `pnpm install`          | Installs dependencies                            |
-| `pnpm run dev`          | Starts local dev server at `localhost:4321`      |
-| `pnpm run build`        | Build your production site to `./dist/`          |
-| `pnpm run preview`      | Preview your build locally, before deploying     |
-| `pnpm run astro ...`    | Run CLI commands like `astro add`, `astro check` |
-| `pnpm run astro --help` | Get help using the Astro CLI                     |
+## Editing the documentation
 
-## 👀 Want to learn more?
+Edit the Markdown files in `Aether-docs/en/` and `Aether-docs/es/`, then run
+`pnpm run sync-docs` to import them. The sync script:
 
-Feel free to check [the Astro documentation](https://docs.astro.build) or jump into the [Astro Discord server](https://astro.build/chat).
+- copies both locales into the Starlight content collection;
+- turns `README.md` files into `index.md` pages and removes numeric file name prefixes;
+- adds the Starlight frontmatter (`title` and `description`);
+- rewrites relative Markdown links to absolute, locale-aware routes.
+
+Do not edit files in `src/content/docs/` directly: they are overwritten on the next sync.

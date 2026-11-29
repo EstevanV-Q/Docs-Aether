@@ -1,0 +1,136 @@
+/* ---------- Acknowledgements: colaboradores ---------- */
+.sl-markdown-content .credits-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+	align-items: start;
+	gap: 0.5rem 2rem;
+	margin-block: 1.5rem 2rem;
+	padding: 0;
+	border: 0;
+	background: none;
+	box-shadow: none;
+}
+
+.sl-markdown-content .credits-grid::before {
+	content: none;
+}
+
+.sl-markdown-content .credit-card {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	grid-template-areas:
+		"img name"
+		"img role"
+		"img link";
+	column-gap: 1rem;
+	row-gap: 0.1rem;
+	align-items: center;
+	margin: 0;
+	/* anula el margin-top de Starlight entre hermanos */
+	padding: 0.75rem 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	text-align: left;
+}
+
+.sl-markdown-content .credit-card+.credit-card::before {
+	content: none;
+}
+
+.sl-markdown-content .credit-card img {
+	grid-area: img;
+	width: 4.25rem;
+	height: 4.25rem;
+	margin: 0;
+	border: 2px solid transparent;
+	border-radius: 50%;
+	object-fit: cover;
+	background:
+		linear-gradient(var(--sl-color-bg), var(--sl-color-bg)) padding-box,
+		linear-gradient(135deg, var(--sl-color-accent-high), var(--sl-color-accent)) border-box;
+	box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--sl-color-accent) 55%, transparent);
+	transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.sl-markdown-content .credit-card:hover img {
+	transform: scale(1.05);
+	box-shadow: 0 10px 26px -6px color-mix(in srgb, var(--sl-color-accent) 75%, transparent);
+}
+
+.sl-markdown-content .credit-card h3 {
+	grid-area: name;
+	margin: 0;
+	font-size: var(--sl-text-base);
+	line-height: 1.25;
+}
+
+.sl-markdown-content .credit-card p {
+	grid-area: role;
+	margin: 0;
+	color: var(--sl-color-gray-3);
+	font-size: var(--sl-text-xs);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.sl-markdown-content .credit-card a {
+	grid-area: link;
+	justify-self: start;
+	margin: 0;
+	font-size: var(--sl-text-sm);
+	text-decoration: none;
+	background: linear-gradient(90deg, var(--sl-color-accent-high), var(--sl-color-accent));
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+
+.sl-markdown-content .credit-card a:hover {
+	filter: brightness(1.25);
+}
+
+.sl-markdown-content .credit-avatar,
+.sl-markdown-content .credit-card>img {
+	grid-area: img;
+	width: 4.25rem;
+	height: 4.25rem;
+	margin: 0;
+	border: 2px solid transparent;
+	border-radius: 50%;
+	overflow: hidden;
+	object-fit: cover;
+	background:
+		linear-gradient(var(--sl-color-bg), var(--sl-color-bg)) padding-box,
+		linear-gradient(135deg, var(--sl-color-accent-high), var(--sl-color-accent)) border-box;
+	box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--sl-color-accent) 55%, transparent);
+	transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.sl-markdown-content .credit-card:hover .credit-avatar,
+.sl-markdown-content .credit-card:hover>img {
+	transform: scale(1.05);
+	box-shadow: 0 10px 26px -6px color-mix(in srgb, var(--sl-color-accent) 75%, transparent);
+}
+
+/* El canvas o pre de ascii-art llena el círculo */
+.sl-markdown-content .credit-avatar ascii-art {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.sl-markdown-content .credit-avatar ascii-art>canvas {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* Si la pieza es de texto (<pre>), ajusta el tamaño para que quepa */
+.sl-markdown-content .credit-avatar ascii-art>pre {
+	font-size: 0.4rem;
+	line-height: 1;
+	text-align: center;
+}

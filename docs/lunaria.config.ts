@@ -3,28 +3,11 @@ import { html, type Locale, type LunariaConfig, type LunariaStatus } from '@luna
 import { StatusByFile } from '@lunariajs/core/components';
 import { defineConfig } from '@lunariajs/core/config';
 
-export const locales = [
-	{ label: 'Dansk', lang: 'da' },
-	{ label: 'Deutsch', lang: 'de' },
-	{ label: 'Español', lang: 'es' },
-	{ label: 'فارسی', lang: 'fa' },
-	{ label: 'Français', lang: 'fr' },
-	{ label: 'हिंदी', lang: 'hi' },
-	{ label: 'Bahasa Indonesia', lang: 'id' },
-	{ label: 'Italiano', lang: 'it' },
-	{ label: '日本語', lang: 'ja' },
-	{ label: '한국어', lang: 'ko' },
-	{ label: 'Português do Brasil', lang: 'pt-br' },
-	{ label: 'Português', lang: 'pt-pt' },
-	{ label: 'Русский', lang: 'ru' },
-	{ label: 'Türkçe', lang: 'tr' },
-	{ label: 'Українська', lang: 'uk' },
-	{ label: '简体中文', lang: 'zh-cn' },
-] satisfies [Locale, ...Locale[]];
+export const locales = [{ label: 'Español', lang: 'es' }] satisfies [Locale, ...Locale[]];
 
 export default defineConfig({
 	repository: {
-		name: 'withastro/starlight',
+		name: 'Aether-Panel/Panel',
 		rootDir: 'docs',
 	},
 	sourceLocale: {
@@ -54,14 +37,14 @@ export default defineConfig({
 		],
 	},
 	dashboard: {
-		title: 'Starlight Docs Translation Status',
+		title: 'Aether Panel Docs Translation Status',
 		description:
-			'Translation progress tracker for the Starlight Docs site. See how much has been translated in your language and get involved!',
-		site: 'https://i18n.starlight.astro.build/',
+			'Translation progress tracker for the Aether Panel documentation. See how much has been translated and get involved!',
+		site: 'https://docs.aetherpanel.es/',
 		basesToHide: ['src/content/docs/'],
 		customCss: ['./lunaria/styles.css'],
 		favicon: {
-			external: [{ link: 'https://starlight.astro.build/favicon.svg', type: 'image/svg+xml' }],
+			external: [{ link: 'https://docs.aetherpanel.es/favicon.png', type: 'image/png' }],
 		},
 		ui: {
 			'statusByLocale.heading': 'Translation progress by locale',
@@ -83,18 +66,10 @@ export default defineConfig({
 			`,
 			afterTitle: () => html`
 				<p>
-					If you're interested in helping us translate
-					<a href="https://starlight.astro.build/">starlight.astro.build</a> into one of the
-					languages listed below, you've come to the right place! This auto-updating page always
-					lists all the content that could use your help right now.
-				</p>
-				<p>
-					Before starting a new translation, please read our
-					<a
-						href="https://github.com/withastro/starlight/blob/main/CONTRIBUTING.md#translating-starlights-docs"
-						>translation guide</a
-					>
-					to learn about our translation process and how you can get involved.
+					If you're interested in helping translate the
+					<a href="https://docs.aetherpanel.es/">Aether Panel documentation</a> into Spanish, you've
+					come to the right place! This auto-updating page always lists all the content that could
+					use your help right now.
 				</p>
 			`,
 		},
