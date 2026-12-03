@@ -2,6 +2,7 @@
   "name": "starlight-root",
   "private": true,
   "version": "1.0.0",
+  "packageManager": "pnpm@12.11.2",
   "description": "",
   "scripts": {
     "build": "pnpm --filter '@astrojs/*' build",

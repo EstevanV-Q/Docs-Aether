@@ -10,10 +10,16 @@ export const locales = {
 	es: { label: 'Español', lang: 'es' },
 };
 
-/* https://docs.netlify.com/configure-builds/environment-variables/#read-only-variables */
+/* Netlify preview deployments. */
 const NETLIFY_PREVIEW_SITE = process.env.CONTEXT !== 'production' && process.env.DEPLOY_PRIME_URL;
 
-const site = NETLIFY_PREVIEW_SITE || 'https://docs.aetherpanel.es/';
+/* Vercel preview deployments. Production keeps the public docs domain. */
+const VERCEL_PREVIEW_SITE =
+	process.env.VERCEL_ENV === 'preview' && process.env.VERCEL_URL
+		? `https://${process.env.VERCEL_URL}`
+		: undefined;
+
+const site = NETLIFY_PREVIEW_SITE || VERCEL_PREVIEW_SITE || 'https://docs.aetherpanel.es/';
 
 export default defineConfig({
 	site,

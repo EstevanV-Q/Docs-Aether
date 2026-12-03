@@ -31,3 +31,19 @@ Edit the Markdown files in `Aether-docs/en/` and `Aether-docs/es/`, then run
 - rewrites relative Markdown links to absolute, locale-aware routes.
 
 Do not edit files in `src/content/docs/` directly: they are overwritten on the next sync.
+
+## Deploying to Vercel
+
+The repository includes a root `vercel.json` configured for this docs site. When importing the
+repository into Vercel:
+
+- Keep the **Root Directory** at the repository root (do not set it to `docs/`).
+- Let Vercel use the build settings from `vercel.json`.
+- The build command is `pnpm build && pnpm --filter starlight-docs build`.
+- The output directory is `docs/dist`.
+- No environment variables are required.
+- Set the production domain to `docs.aetherpanel.es`, or update `site` in `docs/astro.config.mjs`.
+
+Vercel does not run `sync-docs` during deployment. Run it locally and commit the generated content
+in `src/content/docs/` before pushing. The `Aether-docs/` source is only needed for local
+regeneration.
